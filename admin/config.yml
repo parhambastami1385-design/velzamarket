@@ -1,4 +1,3 @@
-
 backend:
   name: github
   repo: parhambastami1385-design/velzamarket
@@ -10,35 +9,30 @@ public_folder: "/uploads"
 publish_mode: simple
 
 collections:
-  - name: "store"
-    label: "مدیریت فروشگاه"
-    files:
-      - name: "products"
-        label: "محصولات و قیمت‌ها"
-        file: "data/store.json"
-        format: "json"
-        fields:
-          - name: "products"
-            label: "محصولات"
-            widget: "list"
-            allow_add: true
-            collapsed: false
-            summary: "{{fields.name}}"
-            fields:
-              - name: "name"
-                label: "نام محصول"
-                widget: "string"
+  - name: "products"
+    label: "محصولات و قیمت‌ها"
+    label_singular: "محصول"
+    folder: "data/products"
+    create: true
+    extension: "json"
+    format: "json"
+    slug: "{{slug}}"
+    identifier_field: "name"
+    fields:
+      - name: "name"
+        label: "نام محصول"
+        widget: "string"
 
-              - name: "description"
-                label: "توضیحات"
-                widget: "text"
+      - name: "description"
+        label: "توضیحات"
+        widget: "text"
 
-              - name: "price"
-                label: "قیمت (تومان)"
-                widget: "number"
-                value_type: "int"
+      - name: "price"
+        label: "قیمت (تومان)"
+        widget: "number"
+        value_type: "int"
 
-              - name: "available"
-                label: "موجود است؟"
-                widget: "boolean"
-                default: true
+      - name: "available"
+        label: "موجود است؟"
+        widget: "boolean"
+        default: true
