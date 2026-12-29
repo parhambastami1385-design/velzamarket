@@ -138,4 +138,58 @@ function addStarsToCart(){let qty=Number(document.getElementById("starsQty").val
 function submitOrder(){let ids=Object.keys(cart).filter(id=>cart[id]>0);if(!ids.length){alert("سبد خرید خالی است.");return}let name=document.getElementById("customerName").value.trim(),contact=document.getElementById("customerContact").value.trim();if(!name||!contact){alert("لطفاً نام و راه ارتباطی را وارد کنید.");return}let pay=document.querySelector('input[name="pay"]:checked').value;let lines=ids.map(id=>{let p=products.find(x=>x.id==id);return id==7?`تلگرام استارز: ${cart[id]} عدد — ${money(starsCost(cart[id]))}`:`${p.name} × ${cart[id]}`}).join("\n");let msg=`درخواست سفارش جدید ولزا\\nنام: ${name}\\nراه ارتباطی: ${contact}\\nمحصولات:\\n${lines}\\nروش پرداخت: ${pay}\\nتوضیحات: ${document.getElementById("customerNote").value}`;alert("پیش‌نمایش سفارش آماده شد. برای ارسال واقعی باید آیدی پشتیبانی ولزا و بک‌اند سایت تنظیم شود.\\n\\n"+msg); }
 updateCart();updateStarsPrice();
 </script>
-</body></html>
+<script>
+async function loadVelzaProducts() {
+  const api = "https://api.github.com/repos/parhambastami1385-design/velzamarket/contents/data/products?ref=main";
+
+  try {
+    const response = await fetch(api);
+    if (!response.ok) throw new Error("خطا در دریافت محصولات");
+
+    const files = await response.json();
+    const products = await Promise.all(
+      files
+        .filter(file => file.name.endsWith(".json"))
+        .map(async file => {
+          const res = await fetch(file.download_url);
+          if (!res.ok) throw new Error("خطا در خواندن محصول");
+          return await res.json();
+        })
+    );
+
+    const cards = document.querySelectorAll("#products .product");
+
+    products.forEach(product => {
+      const card = [...cards].find(item =>
+        item.querySelector("h3")?.textContent.trim() === product.name
+      );
+
+      if (!card) return;
+
+      card.querySelector("h3").textContent = product.name;
+      card.querySelector("p").textContent = product.description;
+
+      const price = card.querySelector(".price");
+      if (price) {
+        price.textContent = product.price > 0
+          ? new Intl.NumberFormat("fa-IR").format(product.price) + " تومان"
+          : "استعلام قیمت";
+      }
+
+      const button = card.querySelector(".add");
+
+      if (button && !product.available) {
+        button.textContent = "ناموجود";
+        button.disabled = true;
+      } else if (button) {
+        button.disabled = false;
+      }
+    });
+
+  } catch (error) {
+    console.error("Velza products:", error);
+  }
+}
+
+loadVelzaProducts();
+          </script></body></html>
