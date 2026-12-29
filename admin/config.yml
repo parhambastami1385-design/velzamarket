@@ -15,9 +15,11 @@ collections:
         file: "data/store.json"
         format: "json"
         fields:
-          - label: "محصولات"
+          - label: "لیست محصولات"
             name: "products"
             widget: "list"
+            summary: "{{fields.name}}"
+            collapsed: true
             fields:
               - label: "نام محصول"
                 name: "name"
@@ -25,11 +27,11 @@ collections:
               - label: "توضیحات"
                 name: "description"
                 widget: "text"
-              - label: "قیمت"
+              - label: "قیمت (تومان)"
                 name: "price"
                 widget: "number"
                 value_type: "int"
-              - label: "وضعیت موجودی"
+              - label: "موجود است؟"
                 name: "available"
                 widget: "boolean"
                 default: true
