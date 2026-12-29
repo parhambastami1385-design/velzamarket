@@ -1,1 +1,29 @@
 
+{
+  "products": [
+    {
+      "name": "تلگرام استارز",
+      "description": "خرید استارز تلگرام",
+      "price": 250000,
+      "available": true
+    },
+    {
+      "name": "پریمیوم تلگرام",
+      "description": "اشتراک تلگرام پریمیوم",
+      "price": 0,
+      "available": true
+    },
+    {
+      "name": "گیفت استارزی",
+      "description": "گیفت‌های تلگرام",
+      "price": 0,
+      "available": true
+    },
+    {
+      "name": "کانفیگ",
+      "description": "سرویس‌های اتصال",
+      "price": 0,
+      "available": true
+    }
+  ]
+}
