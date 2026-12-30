@@ -1,3 +1,4 @@
+
 backend:
   name: github
   repo: parhambastami1385-design/velzamarket
@@ -10,8 +11,8 @@ publish_mode: simple
 
 collections:
   - name: "products"
-    label: "محصولات و قیمت‌ها"
-    label_singular: "محصول"
+    label: "محصولات و پلن‌ها"
+    label_singular: "محصول یا پلن"
     folder: "data/products"
     create: true
     extension: "json"
@@ -20,19 +21,63 @@ collections:
     identifier_field: "name"
     fields:
       - name: "name"
-        label: "نام محصول"
+        label: "نام محصول یا پلن"
         widget: "string"
 
       - name: "description"
         label: "توضیحات"
         widget: "text"
+        required: false
+
+      - name: "category"
+        label: "دسته‌بندی"
+        widget: "select"
+        options:
+          - label: "تلگرام استارز"
+            value: "stars"
+          - label: "پریمیوم"
+            value: "premium"
+          - label: "گیفت"
+            value: "gifts"
+          - label: "کانفیگ"
+            value: "config"
+          - label: "سایر"
+            value: "other"
+        default: "other"
 
       - name: "price"
         label: "قیمت (تومان)"
         widget: "number"
         value_type: "int"
+        default: 1000
+        min: 0
 
       - name: "available"
         label: "موجود است؟"
         widget: "boolean"
         default: true
+
+      - name: "min_quantity"
+        label: "حداقل تعداد"
+        widget: "number"
+        value_type: "int"
+        default: 1
+        min: 1
+
+      - name: "quantity_step"
+        label: "مقدار افزایش و کاهش"
+        widget: "number"
+        value_type: "int"
+        default: 1
+        min: 1
+
+      - name: "unit_label"
+        label: "واحد محصول"
+        widget: "string"
+        default: "عدد"
+
+      - name: "sort_order"
+        label: "ترتیب نمایش"
+        widget: "number"
+        value_type: "int"
+        default: 100
