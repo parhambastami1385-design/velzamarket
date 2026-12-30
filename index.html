@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -6,190 +7,443 @@
 <title>VELZA MARKET | فروشگاه دیجیتال</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-:root{--bg:#090909;--panel:#111;--panel2:#171717;--line:#282828;--muted:#999;--white:#f7f7f7}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Vazirmatn,Tahoma,sans-serif}
-a{color:inherit;text-decoration:none}button,input{font:inherit}
+:root{--bg:#090909;--panel:#111;--line:#282828;--muted:#999;--white:#f7f7f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Vazirmatn,Tahoma,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
 .wrap{max-width:1160px;margin:auto;padding:0 22px}
 header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#090909ed;backdrop-filter:blur(14px);z-index:5}
 .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-size:23px;font-weight:800;letter-spacing:2px}.logo span{color:#999}
-.navlinks{display:flex;gap:26px;color:#b8b8b8;font-size:13px}.navlinks a:hover{color:white}
-.cartbtn,.primary,.secondary{border:1px solid #eee;background:#f4f4f4;color:#090909;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
-.cartbtn{font-size:13px}.cartbtn b{background:#111;color:#fff;border-radius:20px;padding:1px 7px;margin-right:5px}
+.logo{font-size:23px;font-weight:800;letter-spacing:2px}
+.logo span{color:#999}
+.navlinks{display:flex;gap:26px;color:#b8b8b8;font-size:13px}
+.navlinks a:hover{color:white}
+.cartbtn,.primary,.secondary{border:1px solid #eee;background:#f4f4f4;color:#090909;border-radius:10px;padding:10px 16px;font-weight:700}
+.cartbtn{font-size:13px}
+.cartbtn b{background:#111;color:#fff;border-radius:20px;padding:1px 7px;margin-right:5px}
 .hero{padding:76px 0 56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-.eyebrow{font-size:11px;letter-spacing:3px;color:#aaa}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.22;margin:15px 0;font-weight:800;letter-spacing:-2px}
-.hero h1 span{color:#777}.hero p{color:#aaa;line-height:2;max-width:520px;font-size:14px}
-.hero-actions{display:flex;gap:10px;margin-top:27px}.secondary{background:transparent;color:#eee;border-color:#444}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#aaa}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.22;margin:15px 0;font-weight:800;letter-spacing:-2px}
+.hero h1 span{color:#777}
+.hero p{color:#aaa;line-height:2;max-width:520px;font-size:14px}
+.hero-actions{display:flex;gap:10px;margin-top:27px}
+.secondary{background:transparent;color:#eee;border-color:#444}
 .hero-art{height:320px;border:1px solid #303030;border-radius:22px;background:radial-gradient(circle at 50% 40%,#303030 0,#171717 35%,#0d0d0d 72%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #555;border-radius:50%;width:240px;height:240px;transform:rotate(-25deg) scaleX(1.4)}
 .hero-art:after{width:180px;height:180px;border-color:#777;transform:rotate(35deg) scaleX(1.5)}
 .hero-mark{font-size:42px;font-weight:800;letter-spacing:8px;z-index:1}
-.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:28px 0 20px}.sectionhead h2{font-size:25px;margin:0}.sectionhead p{color:var(--muted);font-size:12px;margin:5px 0 0}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.filter{border:1px solid #333;color:#bbb;background:transparent;padding:8px 14px;border-radius:30px;font-size:12px;cursor:pointer}.filter.active{background:#f4f4f4;color:#111;border-color:#f4f4f4}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:28px 0 20px}
+.sectionhead h2{font-size:25px;margin:0}
+.sectionhead p{color:var(--muted);font-size:12px;margin:5px 0 0}
 .products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-bottom:70px}
-.product{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;transition:.2s}.product:hover{transform:translateY(-3px);border-color:#555}
+.product{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;transition:.2s}
+.product:hover{transform:translateY(-3px);border-color:#555}
 .productvisual{height:150px;border-radius:11px;background:linear-gradient(145deg,#242424,#101010);display:flex;align-items:center;justify-content:center;font-size:34px;color:#ddd;position:relative}
 .productvisual small{position:absolute;top:12px;right:12px;font-size:10px;color:#aaa;border:1px solid #444;border-radius:20px;padding:4px 8px}
-.product h3{font-size:15px;margin:15px 0 5px}.product p{font-size:11px;color:#999;min-height:38px;line-height:1.8;margin:0}
-.productfoot{display:flex;justify-content:space-between;align-items:center;margin-top:15px}.price{font-weight:700;font-size:14px}.price small{font-size:10px;color:#888;font-weight:400}
-.add{background:#eee;color:#111;border:0;border-radius:8px;padding:8px 12px;font-size:11px;font-weight:700;cursor:pointer}
-.notice{border:1px solid #292929;border-radius:16px;padding:22px;margin:0 0 65px;background:linear-gradient(100deg,#151515,#0e0e0e);display:flex;justify-content:space-between;align-items:center;gap:20px}.notice strong{font-size:16px}.notice p{font-size:12px;color:#999;margin:6px 0 0}
-footer{border-top:1px solid #222;padding:28px 0;color:#777;font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px}
-.modalback{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}
+.product h3{font-size:15px;margin:15px 0 5px}
+.product p{font-size:11px;color:#999;min-height:38px;line-height:1.8;margin:0}
+.productfoot{display:flex;justify-content:space-between;align-items:center;margin-top:15px;gap:5px}
+.price{font-weight:700;font-size:14px}
+.add{background:#eee;color:#111;border:0;border-radius:8px;padding:8px 12px;font-size:11px;font-weight:700}
+.add:disabled{opacity:.5;cursor:not-allowed}
+.notice{border:1px solid #292929;border-radius:16px;padding:22px;margin:0 0 65px;background:linear-gradient(100deg,#151515,#0e0e0e);display:flex;justify-content:space-between;align-items:center;gap:20px}
+.notice strong{font-size:16px}
+.notice p{font-size:12px;color:#999;margin:6px 0 0}
+footer{border-top:1px solid #222;padding:28px 0;color:#777;font-size:11px}
+.foot{display:flex;justify-content:space-between;gap:20px}
+.modalback{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:center;justify-content:center;padding:16px}
+.modalback.show{display:flex}
 .modal{background:#121212;border:1px solid #333;border-radius:18px;width:min(560px,100%);max-height:90vh;overflow:auto;padding:22px}
-.modalhead{display:flex;justify-content:space-between;align-items:center}.modal h2{font-size:19px;margin:0}.x{background:none;border:0;color:white;font-size:25px;cursor:pointer}
-.cartrow{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929;padding:12px 0;font-size:12px}.cartrow button{background:none;color:#aaa;border:0;cursor:pointer}
+.modalhead{display:flex;justify-content:space-between;align-items:center}
+.modal h2{font-size:19px;margin:0}
+.x{background:none;border:0;color:white;font-size:25px}
+.cartrow{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929;padding:12px 0;font-size:12px;gap:10px}
+.cartrow button{background:none;color:#aaa;border:0}
 .total{display:flex;justify-content:space-between;padding:18px 0;font-weight:700}
-.field{display:block;margin:12px 0}.field span{display:block;color:#aaa;font-size:11px;margin-bottom:6px}.field input,.field textarea{width:100%;background:#090909;border:1px solid #333;border-radius:9px;padding:11px;color:white;outline:none}
-.paychoices{display:grid;grid-template-columns:1fr 1fr;gap:8px}.paychoice{border:1px solid #444;padding:12px;border-radius:10px;font-size:12px;cursor:pointer}.paychoice input{accent-color:white}
-.submit{width:100%;margin-top:14px}.hint{font-size:10px;color:#888;line-height:1.8;margin-top:12px}
+.field{display:block;margin:12px 0}
+.field span{display:block;color:#aaa;font-size:11px;margin-bottom:6px}
+.field input,.field textarea{width:100%;background:#090909;border:1px solid #333;border-radius:9px;padding:11px;color:white;outline:none}
+.paychoices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.paychoice{border:1px solid #444;padding:12px;border-radius:10px;font-size:12px}
+.paychoice input{accent-color:white}
+.submit{width:100%;margin-top:14px}
+.hint{font-size:10px;color:#888;line-height:1.8;margin-top:12px}
 .empty{color:#888;text-align:center;padding:30px 0;font-size:13px}
-@media(max-width:900px){.products{grid-template-columns:repeat(2,1fr)}}\n@media(max-width:760px){#stars>div:last-child{grid-template-columns:1fr!important}.navlinks{display:none}.hero{grid-template-columns:1fr;padding:48px 0 35px;gap:25px}.hero-art{height:220px}.products{grid-template-columns:repeat(2,1fr)}.productvisual{height:120px}.notice{align-items:flex-start;flex-direction:column}.foot{flex-direction:column}}
-@media(max-width:460px){.products{grid-template-columns:1fr 1fr;gap:9px}.product{padding:9px}.productvisual{height:100px}.product h3{font-size:12px}.product p{font-size:10px}.price{font-size:12px}.add{padding:7px 8px}.hero h1{font-size:42px}}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+.navlinks{display:none}
+.hero{grid-template-columns:1fr;padding:48px 0 35px;gap:25px}
+.hero-art{height:220px}
+.products{grid-template-columns:repeat(2,1fr)}
+.productvisual{height:120px}
+.notice{align-items:flex-start;flex-direction:column}
+.foot{flex-direction:column}
+#stars>div:last-child{grid-template-columns:1fr!important}
+}
+@media(max-width:460px){
+.products{grid-template-columns:1fr 1fr;gap:9px}
+.product{padding:9px}
+.productvisual{height:100px}
+.product h3{font-size:12px}
+.product p{font-size:10px}
+.price{font-size:12px}
+.add{padding:7px 8px}
+.hero h1{font-size:42px}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-  <a class="logo" href="#">VELZA<span>.</span></a>
-  <nav class="navlinks"><a href="#shop">فروشگاه</a><a href="#about">درباره ولزا</a><a href="#support">پشتیبانی</a></nav>
-  <button class="cartbtn" onclick="openCart()">سبد خرید <b id="cartCount">0</b></button>
-</div></header>
+
+<header>
+<div class="wrap nav">
+<a class="logo" href="#">VELZA<span>.</span></a>
+<nav class="navlinks">
+<a href="#shop">فروشگاه</a>
+<a href="#about">درباره ولزا</a>
+<a href="#support">پشتیبانی</a>
+</nav>
+<button class="cartbtn" onclick="openCart()">سبد خرید <b id="cartCount">۰</b></button>
+</div>
+</header>
+
 <main class="wrap">
 <section class="hero">
- <div><div class="eyebrow">WELCOME TO VELZA MARKET</div><h1>خرید دیجیتال،<br><span>تجربه‌ای متفاوت.</span></h1>
- <p>محصولات دیجیتال و سرویس‌های منتخب را ساده، سریع و مطمئن از ولزا تهیه کنید.</p>
- <div class="hero-actions"><a class="primary" href="#shop">مشاهده محصولات</a><a class="secondary" href="#support">ارتباط با ما</a></div></div>
- <div class="hero-art"><div class="hero-mark">VELZA</div></div>
+<div>
+<div class="eyebrow">WELCOME TO VELZA MARKET</div>
+<h1>خرید دیجیتال،<br><span>تجربه‌ای متفاوت.</span></h1>
+<p>محصولات دیجیتال و سرویس‌های منتخب را ساده، سریع و مطمئن از ولزا تهیه کنید.</p>
+<div class="hero-actions">
+<a class="primary" href="#shop">مشاهده محصولات</a>
+<a class="secondary" href="#support">ارتباط با ما</a>
+</div>
+</div>
+<div class="hero-art"><div class="hero-mark">VELZA</div></div>
 </section>
-<section id="stars" style="padding:12px 0 42px">
- <div class="sectionhead"><div><h2>خرید تلگرام استارز</h2><p>تعداد دلخواه را وارد کنید؛ مبلغ سفارش به‌صورت خودکار محاسبه می‌شود.</p></div></div>
- <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#111;border:1px solid #303030;border-radius:18px;padding:22px;align-items:center">
-  <div><div style="font-size:12px;color:#aaa;margin-bottom:8px">قیمت پایه هر استارز</div><div style="font-size:27px;font-weight:800">۵٬۰۰۰ <small style="font-size:12px;color:#888">تومان</small></div><p style="font-size:12px;color:#999;line-height:2;margin:12px 0 0">حداقل سفارش ۵۰ استارز است. تعداد سفارش را وارد کنید تا مبلغ قابل پرداخت نمایش داده شود.</p></div>
-  <div>
-   <label class="field"><span>تعداد استارز</span>
-    <div style="display:flex;gap:8px;align-items:center">
-     <button type="button" class="secondary" style="padding:10px 17px;font-size:20px" onclick="changeStarsQty(-50)">−</button>
-     <input id="starsQty" type="number" min="50" step="50" value="50" oninput="updateStarsPrice()" style="font-size:18px;font-weight:700;text-align:center">
-     <button type="button" class="secondary" style="padding:10px 17px;font-size:20px" onclick="changeStarsQty(50)">+</button>
-    </div>
-   </label>
-   <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #303030;padding-top:14px;gap:10px"><span style="font-size:12px;color:#aaa">مبلغ قابل پرداخت</span><strong id="starsPrice" style="font-size:20px">۲۵۰٬۰۰۰ تومان</strong></div>
-   <button class="primary" style="width:100%;margin-top:16px" onclick="addStarsToCart()">افزودن استارز به سبد خرید</button>
-   <div id="starsError" style="font-size:11px;color:#e5a0a0;margin-top:8px;min-height:18px"></div>
-  </div>
- </div>
-</section>
-<section id="shop">
- <div class="sectionhead"><div><h2>محصولات ولزا</h2><p>محصول موردنظرتان را انتخاب کنید</p></div></div>
- <div class="products" id="products">
-  <article class="product">
-   <div class="productvisual"><small>محبوب</small>✦</div>
-   <h3>تلگرام استارز</h3><p>خرید استارز تلگرام با محاسبه آنلاین مبلغ سفارش</p>
-   <div class="productfoot"><div class="price">شروع از ۲۵۰٬۰۰۰ تومان</div><a class="add" href="#stars">خرید</a></div>
-  </article>
-  <article class="product">
-   <div class="productvisual"><small>اشتراک</small>✧</div>
-   <h3>پریمیوم تلگرام</h3><p>تهیه اشتراک تلگرام پریمیوم</p>
-   <div class="productfoot"><div class="price">استعلام قیمت</div><button class="add" onclick="alert('جزئیات و قیمت تلگرام پریمیوم به‌زودی اضافه می‌شود.')">مشاهده</button></div>
-  </article>
-  <article class="product">
-   <div class="productvisual"><small>هدیه</small>◇</div>
-   <h3>گیفت استارزی</h3><p>انتخاب و سفارش گیفت‌های تلگرام</p>
-   <div class="productfoot"><div class="price">استعلام قیمت</div><button class="add" onclick="alert('لیست گیفت‌های استارزی به‌زودی اضافه می‌شود.')">مشاهده</button></div>
-  </article>
-  <article class="product">
-   <div class="productvisual"><small>سرویس</small>⌁</div>
-   <h3>کانفیگ</h3><p>سرویس‌های اتصال با پلن‌های متنوع</p>
-   <div class="productfoot"><div class="price">استعلام قیمت</div><button class="add" onclick="alert('پلن‌های کانفیگ به‌زودی اضافه می‌شود.')">مشاهده</button></div>
-  </article>
- </div>
-</section>
-<section class="notice" id="about"><div><strong>خریدی ساده، پشتیبانی در دسترس</strong><p>برای راهنمایی درباره محصولات و سفارش‌ها با پشتیبانی ولزا در ارتباط باشید.</p></div><a class="secondary" href="#support">اطلاعات پشتیبانی</a></section>
-</main>
-<footer id="support"><div class="wrap foot"><span>© VELZA MARKET — تمامی حقوق محفوظ است.</span><span>راه ارتباطی پشتیبانی: پس از راه‌اندازی وارد شود</span></div></footer>
 
-<div class="modalback" id="cartModal" onclick="if(event.target===this)closeCart()"><div class="modal">
- <div class="modalhead"><h2>سبد خرید</h2><button class="x" onclick="closeCart()">×</button></div>
- <div id="cartItems"></div><div class="total"><span>مبلغ کل</span><span id="total">۰ تومان</span></div>
- <h2 style="margin-top:12px">ثبت سفارش</h2>
- <label class="field"><span>نام و نام خانوادگی</span><input id="customerName" placeholder="نام شما"></label>
- <label class="field"><span>آیدی تلگرام یا شماره تماس</span><input id="customerContact" placeholder="@username"></label>
- <label class="field"><span>توضیحات سفارش (اختیاری)</span><textarea id="customerNote" rows="2" placeholder="..."></textarea></label>
- <div class="field"><span>روش پرداخت</span><div class="paychoices">
-  <label class="paychoice"><input type="radio" name="pay" value="درگاه پرداخت آنلاین" checked> درگاه پرداخت آنلاین</label>
-  <label class="paychoice"><input type="radio" name="pay" value="هماهنگی و پرداخت در تلگرام"> هماهنگی و پرداخت در تلگرام</label>
- </div></div>
- <button class="primary submit" onclick="submitOrder()">ثبت درخواست سفارش</button>
- <p class="hint">این نسخه پیش‌نمایش است: سفارش‌ها و پرداخت آنلاین هنوز به سرور و درگاه واقعی متصل نیستند. پس از تعیین درگاه و راه ارتباطی، این بخش فعال می‌شود.</p>
-</div></div>
+<section id="stars" style="padding:12px 0 42px">
+<div class="sectionhead">
+<div>
+<h2>خرید تلگرام استارز</h2>
+<p>تعداد دلخواه را وارد کنید؛ مبلغ سفارش به‌صورت خودکار محاسبه می‌شود.</p>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#111;border:1px solid #303030;border-radius:18px;padding:22px;align-items:center">
+<div>
+<div style="font-size:12px;color:#aaa;margin-bottom:8px">قیمت پایه هر استارز</div>
+<div style="font-size:27px;font-weight:800"><span id="starUnitPrice">۵٬۰۰۰</span> <small style="font-size:12px;color:#888">تومان</small></div>
+<p style="font-size:12px;color:#999;line-height:2;margin:12px 0 0">حداقل سفارش ۵۰ استارز است. تعداد سفارش را وارد کنید تا مبلغ قابل پرداخت نمایش داده شود.</p>
+</div>
+<div>
+<label class="field">
+<span>تعداد استارز</span>
+<div style="display:flex;gap:8px;align-items:center">
+<button type="button" class="secondary" style="padding:10px 17px;font-size:20px" onclick="changeStarsQty(-50)">−</button>
+<input id="starsQty" type="number" min="50" step="50" value="50" oninput="updateStarsPrice()" style="font-size:18px;font-weight:700;text-align:center">
+<button type="button" class="secondary" style="padding:10px 17px;font-size:20px" onclick="changeStarsQty(50)">+</button>
+</div>
+</label>
+<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #303030;padding-top:14px;gap:10px">
+<span style="font-size:12px;color:#aaa">مبلغ قابل پرداخت</span>
+<strong id="starsPrice" style="font-size:20px">۲۵۰٬۰۰۰ تومان</strong>
+</div>
+<button class="primary" style="width:100%;margin-top:16px" onclick="addStarsToCart()">افزودن استارز به سبد خرید</button>
+<div id="starsError" style="font-size:11px;color:#e5a0a0;margin-top:8px;min-height:18px"></div>
+</div>
+</div>
+</section>
+
+<section id="shop">
+<div class="sectionhead">
+<div><h2>محصولات ولزا</h2><p>محصول موردنظرتان را انتخاب کنید</p></div>
+</div>
+<div class="products" id="products">
+
+<article class="product">
+<div class="productvisual"><small>محبوب</small>✦</div>
+<h3>تلگرام استارز</h3>
+<p>خرید استارز تلگرام با محاسبه آنلاین مبلغ سفارش</p>
+<div class="productfoot">
+<div class="price">شروع از ۲۵۰٬۰۰۰ تومان</div>
+<a class="add" href="#stars">خرید</a>
+</div>
+</article>
+
+<article class="product">
+<div class="productvisual"><small>اشتراک</small>✧</div>
+<h3>پریمیوم تلگرام</h3>
+<p>تهیه اشتراک تلگرام پریمیوم</p>
+<div class="productfoot">
+<div class="price">استعلام قیمت</div>
+<button class="add" onclick="addProduct('پریمیوم تلگرام')">مشاهده</button>
+</div>
+</article>
+
+<article class="product">
+<div class="productvisual"><small>هدیه</small>◇</div>
+<h3>گیفت استارزی</h3>
+<p>انتخاب و سفارش گیفت‌های تلگرام</p>
+<div class="productfoot">
+<div class="price">استعلام قیمت</div>
+<button class="add" onclick="addProduct('گیفت استارزی')">مشاهده</button>
+</div>
+</article>
+
+<article class="product">
+<div class="productvisual"><small>سرویس</small>⌁</div>
+<h3>کانفیگ</h3>
+<p>سرویس‌های اتصال با پلن‌های متنوع</p>
+<div class="productfoot">
+<div class="price">استعلام قیمت</div>
+<button class="add" onclick="addProduct('کانفیگ')">مشاهده</button>
+</div>
+</article>
+
+</div>
+</section>
+
+<section class="notice" id="about">
+<div>
+<strong>خریدی ساده، پشتیبانی در دسترس</strong>
+<p>برای راهنمایی درباره محصولات و سفارش‌ها با پشتیبانی ولزا در ارتباط باشید.</p>
+</div>
+<a class="secondary" href="#support">اطلاعات پشتیبانی</a>
+</section>
+</main>
+
+<footer id="support">
+<div class="wrap foot">
+<span>© VELZA MARKET — تمامی حقوق محفوظ است.</span>
+<span>راه ارتباطی پشتیبانی: پس از راه‌اندازی وارد شود</span>
+</div>
+</footer>
+
+<div class="modalback" id="cartModal" onclick="if(event.target===this)closeCart()">
+<div class="modal">
+<div class="modalhead">
+<h2>سبد خرید</h2>
+<button class="x" onclick="closeCart()">×</button>
+</div>
+<div id="cartItems"></div>
+<div class="total"><span>مبلغ کل</span><span id="total">۰ تومان</span></div>
+<h2 style="margin-top:12px">ثبت سفارش</h2>
+<label class="field"><span>نام و نام خانوادگی</span><input id="customerName" placeholder="نام شما"></label>
+<label class="field"><span>آیدی تلگرام یا شماره تماس</span><input id="customerContact" placeholder="@username"></label>
+<label class="field"><span>توضیحات سفارش (اختیاری)</span><textarea id="customerNote" rows="2" placeholder="..."></textarea></label>
+<div class="field">
+<span>روش پرداخت</span>
+<div class="paychoices">
+<label class="paychoice"><input type="radio" name="pay" value="درگاه پرداخت آنلاین" checked> درگاه پرداخت آنلاین</label>
+<label class="paychoice"><input type="radio" name="pay" value="هماهنگی و پرداخت در تلگرام"> هماهنگی و پرداخت در تلگرام</label>
+</div>
+</div>
+<button class="primary submit" onclick="submitOrder()">ثبت درخواست سفارش</button>
+<p class="hint">این نسخه پیش‌نمایش است: سفارش‌ها و پرداخت آنلاین هنوز به سرور و درگاه واقعی متصل نیستند.</p>
+</div>
+</div>
+
 <script>
-const products=[];
-let cart={};let category="همه";
-const money=n=>new Intl.NumberFormat("fa-IR").format(n)+" تومان";
-function add(id){cart[id]=(cart[id]||0)+1;updateCart();openCart()}
-function updateCart(){let count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById("cartCount").textContent=new Intl.NumberFormat("fa-IR").format(count)}
-function openCart(){document.getElementById("cartModal").classList.add("show");renderCart()}
-function closeCart(){document.getElementById("cartModal").classList.remove("show")}
-function starsCost(qty){let blocks=qty/50;return blocks*250000-(blocks-1)*10000}
-function renderCart(){let ids=Object.keys(cart).filter(id=>cart[id]>0);let el=document.getElementById("cartItems");if(!ids.length){el.innerHTML='<div class="empty">سبد خرید شما خالی است.</div>'}else{el.innerHTML=ids.map(id=>{let p=products.find(x=>x.id==id);let label=id==7?`تلگرام استارز × ${new Intl.NumberFormat("fa-IR").format(cart[id])}`:`${p.name} × ${new Intl.NumberFormat("fa-IR").format(cart[id])}`;return `<div class="cartrow"><span>${label}</span><span>${id==7?money(starsCost(cart[id])):"استعلام قیمت"} <button onclick="cart[${id}]=0;updateCart();renderCart()">حذف</button></span></div>`}).join("")}let total=ids.reduce((sum,id)=>sum+(id==7?starsCost(cart[id]):0),0);document.getElementById("total").textContent=total?money(total):"پس از استعلام قیمت"}
-function changeStarsQty(delta){let input=document.getElementById("starsQty");let current=Number(input.value)||50;input.value=Math.max(50,Math.floor(current/50)*50+delta);updateStarsPrice()}
-function updateStarsPrice(){let input=document.getElementById("starsQty");let qty=Number(input.value);let valid=Number.isInteger(qty)&&qty>=50&&qty%50===0;document.getElementById("starsPrice").textContent=valid?money(starsCost(qty)):"—";document.getElementById("starsError").textContent=valid?"":"حداقل تعداد ۵۰ است و تعداد باید مضربی از ۵۰ باشد."}
-function addStarsToCart(){let qty=Number(document.getElementById("starsQty").value);if(!Number.isInteger(qty)||qty<50||qty%50!==0){updateStarsPrice();return}cart[7]=(cart[7]||0)+qty;updateCart();openCart()}
-function submitOrder(){let ids=Object.keys(cart).filter(id=>cart[id]>0);if(!ids.length){alert("سبد خرید خالی است.");return}let name=document.getElementById("customerName").value.trim(),contact=document.getElementById("customerContact").value.trim();if(!name||!contact){alert("لطفاً نام و راه ارتباطی را وارد کنید.");return}let pay=document.querySelector('input[name="pay"]:checked').value;let lines=ids.map(id=>{let p=products.find(x=>x.id==id);return id==7?`تلگرام استارز: ${cart[id]} عدد — ${money(starsCost(cart[id]))}`:`${p.name} × ${cart[id]}`}).join("\n");let msg=`درخواست سفارش جدید ولزا\\nنام: ${name}\\nراه ارتباطی: ${contact}\\nمحصولات:\\n${lines}\\nروش پرداخت: ${pay}\\nتوضیحات: ${document.getElementById("customerNote").value}`;alert("پیش‌نمایش سفارش آماده شد. برای ارسال واقعی باید آیدی پشتیبانی ولزا و بک‌اند سایت تنظیم شود.\\n\\n"+msg); }
-updateCart();updateStarsPrice();
-</script>
-<script>
+const productData = {};
+let cart = {};
+let starsBasePrice = 250000;
+const money = n => new Intl.NumberFormat("fa-IR").format(n) + " تومان";
+
+function starsCost(qty) {
+  const blocks = qty / 50;
+  return blocks * starsBasePrice - (blocks - 1) * 10000;
+}
+
+function updateCartCount() {
+  const count = Object.values(cart).reduce((a,b) => a+b, 0);
+  document.getElementById("cartCount").textContent =
+    new Intl.NumberFormat("fa-IR").format(count);
+}
+
+function addProduct(name) {
+  const product = productData[name];
+  if (!product) {
+    alert("اطلاعات این محصول هنوز از پنل دریافت نشده است.");
+    return;
+  }
+  if (product.available === false) {
+    alert("این محصول در حال حاضر ناموجود است.");
+    return;
+  }
+  cart[name] = (cart[name] || 0) + 1;
+  updateCartCount();
+  openCart();
+}
+
+function addStarsToCart() {
+  const qty = Number(document.getElementById("starsQty").value);
+  if (!Number.isInteger(qty) || qty < 50 || qty % 50 !== 0) {
+    updateStarsPrice();
+    return;
+  }
+  cart["تلگرام استارز"] = (cart["تلگرام استارز"] || 0) + qty;
+  updateCartCount();
+  openCart();
+}
+
+function changeStarsQty(delta) {
+  const input = document.getElementById("starsQty");
+  const current = Number(input.value) || 50;
+  input.value = Math.max(50, Math.floor(current / 50) * 50 + delta);
+  updateStarsPrice();
+}
+
+function updateStarsPrice() {
+  const qty = Number(document.getElementById("starsQty").value);
+  const valid = Number.isInteger(qty) && qty >= 50 && qty % 50 === 0;
+  document.getElementById("starsPrice").textContent =
+    valid ? money(starsCost(qty)) : "—";
+  document.getElementById("starsError").textContent =
+    valid ? "" : "حداقل تعداد ۵۰ است و تعداد باید مضربی از ۵۰ باشد.";
+}
+
+function openCart() {
+  document.getElementById("cartModal").classList.add("show");
+  renderCart();
+}
+
+function closeCart() {
+  document.getElementById("cartModal").classList.remove("show");
+}
+
+function renderCart() {
+  const el = document.getElementById("cartItems");
+  const names = Object.keys(cart).filter(name => cart[name] > 0);
+
+  if (!names.length) {
+    el.innerHTML = '<div class="empty">سبد خرید شما خالی است.</div>';
+    document.getElementById("total").textContent = "۰ تومان";
+    return;
+  }
+
+  let total = 0;
+
+  el.innerHTML = names.map(name => {
+    const qty = cart[name];
+    const isStars = name === "تلگرام استارز";
+    const product = productData[name];
+    const price = isStars ? starsCost(qty) : (product ? Number(product.price) * qty : 0);
+
+    total += price;
+
+    const priceText = price > 0 ? money(price) : "استعلام قیمت";
+    const quantityText = new Intl.NumberFormat("fa-IR").format(qty);
+
+    return `<div class="cartrow">
+      <span>${name} × ${quantityText}</span>
+      <span>${priceText}
+      <button onclick="removeCartItem('${name}')">حذف</button></span>
+    </div>`;
+  }).join("");
+
+  document.getElementById("total").textContent =
+    total > 0 ? money(total) : "پس از استعلام قیمت";
+}
+
+function removeCartItem(name) {
+  delete cart[name];
+  updateCartCount();
+  renderCart();
+}
+
+function submitOrder() {
+  const names = Object.keys(cart).filter(name => cart[name] > 0);
+  if (!names.length) {
+    alert("سبد خرید خالی است.");
+    return;
+  }
+
+  const name = document.getElementById("customerName").value.trim();
+  const contact = document.getElementById("customerContact").value.trim();
+
+  if (!name || !contact) {
+    alert("لطفاً نام و راه ارتباطی را وارد کنید.");
+    return;
+  }
+
+  const pay = document.querySelector('input[name="pay"]:checked').value;
+
+  const lines = names.map(item => {
+    const qty = cart[item];
+    const price = item === "تلگرام استارز"
+      ? starsCost(qty)
+      : Number(productData[item]?.price || 0) * qty;
+
+    return `${item} × ${qty} — ${price > 0 ? money(price) : "استعلام قیمت"}`;
+  }).join("\n");
+
+  const msg =
+    `درخواست سفارش جدید ولزا\nنام: ${name}\nراه ارتباطی: ${contact}\nمحصولات:\n${lines}\nروش پرداخت: ${pay}\nتوضیحات: ${document.getElementById("customerNote").value}`;
+
+  alert("پیش‌نمایش سفارش آماده شد:\n\n" + msg);
+}
+
 async function loadVelzaProducts() {
   const api = "https://api.github.com/repos/parhambastami1385-design/velzamarket/contents/data/products?ref=main";
 
   try {
-    const response = await fetch(api);
+    const response = await fetch(api + "&t=" + Date.now(), {cache:"no-store"});
     if (!response.ok) throw new Error("خطا در دریافت محصولات");
 
     const files = await response.json();
-    const products = await Promise.all(
-      files
-        .filter(file => file.name.endsWith(".json"))
-        .map(async file => {
-          const res = await fetch(file.download_url);
-          if (!res.ok) throw new Error("خطا در خواندن محصول");
-          return await res.json();
-        })
+    const jsonFiles = files.filter(file =>
+      file.name.toLowerCase().endsWith(".json")
     );
 
-    const cards = document.querySelectorAll("#products .product");
+    for (const file of jsonFiles) {
+      const res = await fetch(file.download_url + "?t=" + Date.now(), {cache:"no-store"});
+      if (!res.ok) continue;
 
-    products.forEach(product => {
-      const card = [...cards].find(item =>
-        item.querySelector("h3")?.textContent.trim() === product.name
-      );
+      const product = await res.json();
+      if (product && product.name) {
+        productData[product.name.trim()] = product;
+      }
+    }
 
-      if (!card) return;
+    document.querySelectorAll("#products .product").forEach(card => {
+      const title = card.querySelector("h3").textContent.trim();
+      const product = productData[title];
+
+      if (!product) return;
 
       card.querySelector("h3").textContent = product.name;
-      card.querySelector("p").textContent = product.description;
+      card.querySelector("p").textContent = product.description || "";
 
       const price = card.querySelector(".price");
       if (price) {
-        price.textContent = product.price > 0
-          ? new Intl.NumberFormat("fa-IR").format(product.price) + " تومان"
+        price.textContent = Number(product.price) > 0
+          ? money(Number(product.price))
           : "استعلام قیمت";
       }
 
-      const button = card.querySelector(".add");
+      const button = card.querySelector("button.add");
+      if (button) {
+        button.disabled = product.available === false;
+        button.textContent = product.available === false ? "ناموجود" : "مشاهده";
+      }
 
-      if (button && !product.available) {
-        button.textContent = "ناموجود";
-        button.disabled = true;
-      } else if (button) {
-        button.disabled = false;
+      if (title === "تلگرام استارز" && Number(product.price) > 0) {
+        starsBasePrice = Number(product.price);
+        document.getElementById("starUnitPrice").textContent =
+          new Intl.NumberFormat("fa-IR").format(starsBasePrice / 50);
+        updateStarsPrice();
       }
     });
 
+    renderCart();
   } catch (error) {
     console.error("Velza products:", error);
   }
 }
 
+updateCartCount();
+updateStarsPrice();
 loadVelzaProducts();
-          </script></body></html>
+</script>
+</body>
+</html>
